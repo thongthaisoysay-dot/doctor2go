@@ -65,8 +65,7 @@ async function main() {
 
   userProfile = await liff.getProfile();
   if (ADMIN_LINE_USER_TDS.includes(userProfile.userId)) {
-    document.getElementById("btn-search-member").style.display = "block";
-    document.getElementById("btn-all-members").style.display = "block";
+    document.getElementById("admin-tools").style.display = "block";
   }
   const logoImg = document.getElementById("app-logo");
   logoImg.src = userProfile.pictureUrl;
