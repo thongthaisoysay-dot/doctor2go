@@ -14,6 +14,9 @@ const logger = require("firebase-functions/logger");
 const admin = require("firebase-admin");
 const { defineSecret } = require("firebase-functions/params");
 const lineChannelAccessToken = defineSecret("LINE_CHANNEL_ACCESS_TOKEN");
+// ใช้แยกจาก lineChannelAccessToken เพราะฝั่งที่เรียกเข้ามา (ระบบใบรับรองแพทย์) ไม่มี LINE ID token
+// ของผู้ใช้ ต่างจากฟังก์ชันอื่นในไฟล์นี้ที่ auth ด้วย LINE token เสมอ
+const certSystemApiKey = defineSecret("CERT_SYSTEM_API_KEY");
 admin.initializeApp();
 
 const STAFF_LINE_USER_IDS = [
@@ -527,5 +530,134 @@ exports.notifyDispatch = onCall(
     }
 
     return { success: true };
+  },
+);
+
+// เรียกจากระบบใบรับรองแพทย์ (server-to-server) หลังหมอกดออกใบเสร็จ
+// auth ด้วย x-api-key แทน LINE ID token เพราะฝั่งที่เรียกไม่มี LINE session ของผู้ใช้
+exports.notifyCertificateContact = onRequest(
+  { secrets: [lineChannelAccessToken, certSystemApiKey] },
+  async (request, response) => {
+    if (request.method !== "POST") {
+      return response.status(405).json({ success: false, reason: "method_not_allowed" });
+    }
+
+    if (request.get("x-api-key") !== certSystemApiKey.value()) {
+      return response.status(401).json({ success: false, reason: "invalid_api_key" });
+    }
+
+    const contactName = (request.body.contactName || "").trim();
+    const contactPhone = (request.body.contactPhone || "").trim();
+    const pdfBase64 = request.body.pdfBase64;
+
+    if (!contactPhone || !pdfBase64) {
+      return response.status(400).json({ success: false, reason: "missing_fields" });
+    }
+
+    // contactPhone มาจาก searchMemberForCertificate เสมอ (หน้า certificate-print.js บังคับให้ค้นหา/เลือกก่อน)
+    // ซึ่งคืนค่า phone ตามที่เก็บใน Firestore (+66...) มาแล้ว จึงไม่ต้อง normalizePhone() ซ้ำ
+    // (ถ้า normalize ซ้ำ เลข +66 เดิมจะโดนตัด "+" ออกแล้วเติม "+66" ซ้อนกลายเป็นเบอร์ผิด)
+    const db = admin.firestore();
+    const memberQuery = await db
+      .collection("members")
+      .where("phone", "==", contactPhone)
+      .get();
+
+    if (memberQuery.empty) {
+      return response.status(404).json({ success: false, reason: "member_not_found" });
+    }
+
+    const lineUserId = memberQuery.docs[0].data().lineUserId;
+
+    // LINE Messaging API ไม่มี message type สำหรับแนบไฟล์ PDF ตรงๆ
+    // เลยต้องฝากไฟล์ไว้ที่ Storage ก่อน แล้วส่งเป็นลิงก์แทน
+    const bucket = admin.storage().bucket();
+    const filePath = `receipts/${Date.now()}-${contactPhone}.pdf`;
+    const file = bucket.file(filePath);
+
+    await file.save(Buffer.from(pdfBase64, "base64"), {
+      contentType: "application/pdf",
+    });
+
+    const [downloadUrl] = await file.getSignedUrl({
+      action: "read",
+      expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
+    });
+
+    const greetingName = contactName ? `คุณ${contactName} ` : "";
+
+    const pushResponse = await fetch("https://api.line.me/v2/bot/message/push", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        authorization: `Bearer ${lineChannelAccessToken.value()}`,
+      },
+      body: JSON.stringify({
+        to: lineUserId,
+        messages: [
+          {
+            type: "text",
+            text: `เรียน ${greetingName}ตรวจคนไข้สำเร็จแล้ว กรุณารอรับ Reward\n\nใบเสร็จของคุณ:\n${downloadUrl}`,
+          },
+        ],
+      }),
+    });
+
+    if (!pushResponse.ok) {
+      const pushError = await pushResponse.text();
+      logger.error("notifyCertificateContact push failed", pushError);
+      return response.status(502).json({ success: false, reason: "push_failed" });
+    }
+
+    return response.status(200).json({ success: true });
+  },
+);
+
+// เรียกจากระบบใบรับรองแพทย์ตอนพิมพ์หาผู้ติดต่อ (autocomplete) ก่อนกด Notify LINE
+// ใช้ตรรกะค้นหาเดียวกับ lookupMember แต่ auth ด้วย x-api-key แทน staff LINE token
+// และไม่ส่ง lineUserId กลับไปฝั่ง browser เก็บไว้ resolve อีกทีตอน push จริงใน notifyCertificateContact เท่านั้น
+exports.searchMemberForCertificate = onRequest(
+  { secrets: [certSystemApiKey] },
+  async (request, response) => {
+    if (request.get("x-api-key") !== certSystemApiKey.value()) {
+      return response.status(401).json({ success: false, reason: "invalid_api_key" });
+    }
+
+    const query = (request.query.query || "").trim();
+
+    if (query.length === 0) {
+      return response.status(200).json({ success: true, members: [] });
+    }
+
+    const db = admin.firestore();
+    const isPhoneSearch = /^\d+$/.test(query);
+
+    let matchedMemberDocs;
+
+    if (isPhoneSearch) {
+      const normalizedPhone = normalizePhone(query);
+      const memberQuery = await db
+        .collection("members")
+        .where("phone", "==", normalizedPhone)
+        .get();
+      matchedMemberDocs = memberQuery.docs;
+    } else {
+      const allMembersSnapshot = await db.collection("members").get();
+      matchedMemberDocs = allMembersSnapshot.docs.filter((doc) =>
+        (doc.data().name || "").toLowerCase().includes(query.toLowerCase()),
+      );
+    }
+
+    const members = matchedMemberDocs.slice(0, 8).map((doc) => {
+      const memberData = doc.data();
+      return {
+        name: memberData.name,
+        phone: memberData.phone,
+        memberCode: memberData.memberCode,
+        memberType: memberData.memberType,
+      };
+    });
+
+    return response.status(200).json({ success: true, members: members });
   },
 );
