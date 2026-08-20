@@ -14,6 +14,7 @@
       </div>
       <div id="step1" style="display: none">
         <h1>Choose your account type</h1>
+        
         <button id="btn-individual">Individual</button>
         <button id="btn-corporate">Company</button>
       </div>
@@ -92,7 +93,14 @@
           </svg>
           Chat with us on LINE
         </a>
-        <button id="btn-search-member" style="display: none">Staff Only</button>
+        <div class="admin-actions">
+          <button id="btn-search-member" style="display: none">
+            Staff Only
+          </button>
+          <button id="btn-all-members" style="display: none">
+            All Members
+          </button>
+        </div>
       </div>
 
       <div id="step-myprofile" style="display: none">
@@ -128,6 +136,73 @@
         />
 
         <div id="staff-search-results"></div>
+      </div>
+
+      <div id="step-all-members" style="display: none">
+        <button type="button" id="btn-back-from-all-members" class="back-link">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to My Card
+        </button>
+
+        <h2>All Members</h2>
+        <p id="all-members-count"></p>
+
+        <input
+          type="text"
+          id="input-all-members-query"
+          placeholder="Search by name, phone or member code"
+        />
+
+        <div id="all-members-filters">
+          <button id="btn-sort-all-members" type="button">Newest first</button>
+          <button id="btn-filter-all" type="button" class="active">All</button>
+          <button id="btn-filter-individual" type="button">Individual</button>
+          <button id="btn-filter-corporate" type="button">Corporate</button>
+        </div>
+
+        <div id="all-members-list"></div>
+      </div>
+
+      <div id="step-member-detail" style="display: none" class="profile-fields">
+        <button type="button" id="btn-back-from-member-detail" class="back-link">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to All Members
+        </button>
+
+        <h2>Member Profile</h2>
+        <p id="detail-member-code"></p>
+        <p id="detail-name"></p>
+        <p id="detail-member-type"></p>
+        <p id="detail-role" style="display: none"></p>
+        <p id="detail-category"></p>
+        <p id="detail-companyname" style="display: none"></p>
+        <p id="detail-phone"></p>
+        <p id="detail-email"></p>
+        <p id="detail-payment-schedule"></p>
+        <p id="detail-createdat"></p>
+        <p id="detail-line-user-id"></p>
       </div>
 
       <p id="status">Loading...</p>

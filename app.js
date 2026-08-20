@@ -48,6 +48,7 @@ const claimInvite = httpsCallable(functions, "claimInvite");
 const searchCompanies = httpsCallable(functions, "searchCompanies");
 const lookupMember = httpsCallable(functions, "lookupMember");
 const notifyDispatch = httpsCallable(functions, "notifyDispatch");
+const listAllMembers = httpsCallable(functions, "listAllMembers");
 
 const roleLabels = {
   admin: "Account Owner",
@@ -65,6 +66,7 @@ async function main() {
   userProfile = await liff.getProfile();
   if (ADMIN_LINE_USER_TDS.includes(userProfile.userId)) {
     document.getElementById("btn-search-member").style.display = "block";
+    document.getElementById("btn-all-members").style.display = "block";
   }
   const logoImg = document.getElementById("app-logo");
   logoImg.src = userProfile.pictureUrl;
@@ -126,6 +128,8 @@ const stepDisplayTypes = {
   step4: "block",
   "step-myprofile": "flex",
   "step-staff-search": "block",
+  "step-all-members": "block",
+  "step-member-detail": "flex",
 };
 
 function findVisibleStepId() {
@@ -136,6 +140,8 @@ function findVisibleStepId() {
     "step3",
     "step4",
     "step-staff-search",
+    "step-all-members",
+    "step-member-detail",
   ];
   return (
     candidateIds.find(
@@ -152,6 +158,22 @@ function hideAllSteps() {
   document.getElementById("step4").style.display = "none";
   document.getElementById("step-myprofile").style.display = "none";
   document.getElementById("step-staff-search").style.display = "none";
+  document.getElementById("step-all-members").style.display = "none";
+  document.getElementById("step-member-detail").style.display = "none";
+}
+
+//ใช้ร่วมกันทุกปุ่ม "ย้อนกลับ" ในแอป — กลับไปหน้าที่เปิดอยู่ก่อนหน้านี้ (previousStepId)
+function goBack() {
+  if (!previousStepId) return;
+  hideAllSteps();
+  document.getElementById(previousStepId).style.display =
+    stepDisplayTypes[previousStepId];
+}
+
+//แปลง createdAt ที่ Firestore ส่งมาเป็น {_seconds, _nanoseconds} ให้เป็นวันที่อ่านง่าย
+function formatJoinedDate(createdAt) {
+  if (!createdAt || !createdAt._seconds) return "";
+  return new Date(createdAt._seconds * 1000).toLocaleDateString("en-US");
 }
 
 function showProfile(profileData) {
@@ -183,9 +205,9 @@ function showProfile(profileData) {
     profileData.phone;
   document.getElementById("profile-payment-Schedule").textContent =
     profileData.paymentSchedule;
-  const createdAtDate = new Date(profileData.createdAt._seconds * 1000);
-  document.getElementById("profile-createdAt").textContent =
-    createdAtDate.toLocaleDateString("en-US");
+  document.getElementById("profile-createdAt").textContent = formatJoinedDate(
+    profileData.createdAt,
+  );
 }
 
 document
@@ -430,12 +452,15 @@ document
 
 document
   .getElementById("btn-back-to-app")
-  .addEventListener("click", function () {
-    if (!previousStepId) return;
-    hideAllSteps();
-    document.getElementById(previousStepId).style.display =
-      stepDisplayTypes[previousStepId];
-  });
+  .addEventListener("click", goBack);
+
+document
+  .getElementById("btn-back-from-all-members")
+  .addEventListener("click", goBack);
+
+document
+  .getElementById("btn-back-from-member-detail")
+  .addEventListener("click", goBack);
 
 let companySearchTimeout = null;
 
@@ -618,4 +643,229 @@ document
       console.log(error);
     }
   });
+let allMembersData = [];
+let allMembersSortOrder = "newest";
+let allMembersTypeFilter = "all";
+
+document
+  .getElementById("btn-all-members")
+  .addEventListener("click", async function () {
+    previousStepId = findVisibleStepId();
+    hideAllSteps();
+    document.getElementById("step-all-members").style.display = "block";
+
+    //รีเซ็ตตัวกรองทุกครั้งที่เปิดหน้านี้ใหม่ ให้เริ่มจากมุมมองเดียวกันเสมอ
+    document.getElementById("input-all-members-query").value = "";
+    allMembersSortOrder = "newest";
+    allMembersTypeFilter = "all";
+    document.getElementById("btn-sort-all-members").textContent =
+      "Newest first";
+    document
+      .querySelectorAll("#all-members-filters button.active")
+      .forEach((btn) => btn.classList.remove("active"));
+    document.getElementById("btn-filter-all").classList.add("active");
+
+    document.getElementById("all-members-count").textContent = "Loading...";
+    document.getElementById("all-members-list").innerHTML = "";
+
+    const lineIdToken = liff.getIDToken();
+    const response = await listAllMembers({ lineIdToken: lineIdToken });
+
+    if (!response.data.success) {
+      showAlert("Could not load members: " + response.data.reason);
+      allMembersData = [];
+      renderAllMembersList();
+      return;
+    }
+
+    allMembersData = response.data.members;
+    renderAllMembersList();
+  });
+
+//กรอง + เรียงข้อมูลที่ดึงมาแล้ว (allMembersData) ตามค่าค้นหา/ตัวกรอง/ลำดับปัจจุบัน แล้ววาดลิสต์ใหม่
+//ทำฝั่ง client ล้วนๆ ไม่ยิง request ซ้ำทุกครั้งที่พิมพ์ เพราะข้อมูลทั้งหมดถูกดึงมาครั้งเดียวตอนเปิดหน้าแล้ว
+function renderAllMembersList() {
+  const query = document
+    .getElementById("input-all-members-query")
+    .value.trim()
+    .toLowerCase();
+
+  let list = allMembersData.filter((member) => {
+    if (
+      allMembersTypeFilter !== "all" &&
+      member.memberType !== allMembersTypeFilter
+    ) {
+      return false;
+    }
+    if (!query) return true;
+    return (
+      (member.name || "").toLowerCase().includes(query) ||
+      (member.phone || "").toLowerCase().includes(query) ||
+      (member.memberCode || "").toLowerCase().includes(query)
+    );
+  });
+
+  list = list.slice().sort((a, b) => {
+    const aTime = a.createdAt ? a.createdAt._seconds : 0;
+    const bTime = b.createdAt ? b.createdAt._seconds : 0;
+    return allMembersSortOrder === "newest" ? bTime - aTime : aTime - bTime;
+  });
+
+  document.getElementById("all-members-count").textContent =
+    `Showing ${list.length} of ${allMembersData.length} members`;
+
+  const listBox = document.getElementById("all-members-list");
+  listBox.innerHTML = "";
+
+  if (list.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "all-members-empty";
+    empty.textContent = "No members match your search.";
+    listBox.appendChild(empty);
+    return;
+  }
+
+  list.forEach((member) => {
+    const row = document.createElement("div");
+    row.className = "member-row";
+
+    const info = document.createElement("div");
+
+    const nameLine = document.createElement("p");
+    nameLine.className = "member-row-name";
+    nameLine.textContent = member.name;
+    info.appendChild(nameLine);
+
+    const tags = document.createElement("div");
+    tags.className = "member-row-tags";
+
+    const badge = document.createElement("span");
+    badge.className = "member-row-badge";
+    badge.textContent =
+      member.memberType === "individual"
+        ? "Individual"
+        : roleLabels[member.role] || member.role;
+    tags.appendChild(badge);
+
+    const code = document.createElement("span");
+    code.className = "member-row-code";
+    code.textContent = member.memberCode;
+    tags.appendChild(code);
+
+    info.appendChild(tags);
+
+    if (member.companyName) {
+      const companyLine = document.createElement("p");
+      companyLine.className = "member-row-company";
+      companyLine.textContent = member.companyName;
+      info.appendChild(companyLine);
+    }
+
+    row.appendChild(info);
+
+    const joined = document.createElement("div");
+    joined.className = "member-row-joined";
+
+    const joinedLabel = document.createElement("p");
+    joinedLabel.className = "member-row-joined-label";
+    joinedLabel.textContent = "Joined";
+    joined.appendChild(joinedLabel);
+
+    const joinedValue = document.createElement("p");
+    joinedValue.className = "member-row-joined-value";
+    joinedValue.textContent = formatJoinedDate(member.createdAt);
+    joined.appendChild(joinedValue);
+
+    row.appendChild(joined);
+
+    row.addEventListener("click", () => {
+      previousStepId = "step-all-members";
+      hideAllSteps();
+      showMemberDetail(member);
+    });
+
+    listBox.appendChild(row);
+  });
+}
+
+//เติมข้อมูลสมาชิก 1 คนลงในหน้ารายละเอียด — ใช้ id รูปแบบเดียวกับหน้า Profile ของตัวเอง (#profile-*)
+//แค่เปลี่ยน prefix เป็น #detail-* เพื่อให้ใช้ CSS ชุดเดียวกันได้ (ดู .profile-fields ใน style.css)
+function showMemberDetail(member) {
+  document.getElementById("step-member-detail").style.display = "flex";
+
+  document.getElementById("detail-name").textContent = member.name;
+  document.getElementById("detail-member-code").textContent =
+    member.memberCode;
+  document.getElementById("detail-member-type").textContent =
+    member.memberType === "individual" ? "Individual" : "Corporate";
+
+  if (member.memberType === "individual") {
+    document.getElementById("detail-role").style.display = "none";
+  } else {
+    document.getElementById("detail-role").style.display = "block";
+    document.getElementById("detail-role").textContent =
+      roleLabels[member.role] || "";
+  }
+
+  document.getElementById("detail-category").textContent =
+    member.category || "";
+
+  if (member.companyName) {
+    document.getElementById("detail-companyname").style.display = "block";
+    document.getElementById("detail-companyname").textContent =
+      member.companyName;
+  } else {
+    document.getElementById("detail-companyname").style.display = "none";
+  }
+
+  document.getElementById("detail-phone").textContent = member.phone || "";
+  document.getElementById("detail-email").textContent = member.email || "";
+  document.getElementById("detail-payment-schedule").textContent =
+    member.paymentSchedule || "";
+  document.getElementById("detail-createdat").textContent = formatJoinedDate(
+    member.createdAt,
+  );
+  document.getElementById("detail-line-user-id").textContent =
+    member.lineUserId || "";
+}
+
+document
+  .getElementById("input-all-members-query")
+  .addEventListener("input", renderAllMembersList);
+
+document
+  .getElementById("btn-sort-all-members")
+  .addEventListener("click", function () {
+    allMembersSortOrder =
+      allMembersSortOrder === "newest" ? "oldest" : "newest";
+    this.textContent =
+      allMembersSortOrder === "newest" ? "Newest first" : "Oldest first";
+    renderAllMembersList();
+  });
+
+function setAllMembersFilter(filterValue, activeButton) {
+  allMembersTypeFilter = filterValue;
+  document
+    .querySelectorAll("#all-members-filters button.active")
+    .forEach((btn) => btn.classList.remove("active"));
+  activeButton.classList.add("active");
+  renderAllMembersList();
+}
+
+document
+  .getElementById("btn-filter-all")
+  .addEventListener("click", function () {
+    setAllMembersFilter("all", this);
+  });
+document
+  .getElementById("btn-filter-individual")
+  .addEventListener("click", function () {
+    setAllMembersFilter("individual", this);
+  });
+document
+  .getElementById("btn-filter-corporate")
+  .addEventListener("click", function () {
+    setAllMembersFilter("corporate", this);
+  });
+
 document.body.addEventListener("touchstart", function () {}, false);

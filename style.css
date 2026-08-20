@@ -191,9 +191,17 @@ h1 {
   background-color: var(--color-primary-dark);
 }
 
-#btn-search-member {
-  display: inline-block;
+.admin-actions {
   margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#btn-search-member,
+#btn-all-members {
+  display: inline-block;
   padding: 6px 14px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
@@ -205,7 +213,8 @@ h1 {
   cursor: pointer;
 }
 
-#btn-search-member:hover {
+#btn-search-member:hover,
+#btn-all-members:hover {
   background-color: var(--color-border);
 }
 
@@ -364,18 +373,20 @@ select:focus {
 
 /* ---------- My Profile ---------- */
 
-#step-myprofile {
+#step-myprofile,
+#step-member-detail {
   display: flex;
   flex-direction: column;
 }
 
-#step-myprofile h2 {
+#step-myprofile h2,
+#step-member-detail h2 {
   text-align: center;
   margin-bottom: 20px;
   color: var(--color-text-muted);
 }
 
-#step-myprofile p {
+.profile-fields p {
   margin: 0;
   padding: 10px 2px;
   font-size: 14px;
@@ -383,11 +394,11 @@ select:focus {
   border-bottom: 1px solid var(--color-border);
 }
 
-#step-myprofile p:last-child {
+.profile-fields p:last-child {
   border-bottom: none;
 }
 
-#step-myprofile p::before {
+.profile-fields p::before {
   display: block;
   font-size: 12px;
   font-weight: 600;
@@ -395,41 +406,53 @@ select:focus {
   margin-bottom: 2px;
 }
 
-#profile-name::before {
+#profile-name::before,
+#detail-name::before {
   content: "Name";
 }
-#profile-member-code::before {
+#profile-member-code::before,
+#detail-member-code::before {
   content: "Member Code";
 }
-#profile-member-type::before {
+#profile-member-type::before,
+#detail-member-type::before {
   content: "Member Type";
 }
-#profile-category::before {
+#profile-category::before,
+#detail-category::before {
   content: "Business Type";
 }
-#profile-companyname::before {
+#profile-companyname::before,
+#detail-companyname::before {
   content: "Company Name";
 }
-#profile-Phone-user-number::before {
+#profile-Phone-user-number::before,
+#detail-phone::before {
   content: "Phone";
 }
-#profile-email::before {
+#profile-email::before,
+#detail-email::before {
   content: "Email";
 }
-#profile-payment-Schedule::before {
+#profile-payment-Schedule::before,
+#detail-payment-schedule::before {
   content: "Payment Schedule";
 }
-#profile-createdAt::before {
+#profile-createdAt::before,
+#detail-createdat::before {
   content: "Joined On";
 }
-#profile-line-user-id::before {
+#profile-line-user-id::before,
+#detail-line-user-id::before {
   content: "LINE User ID";
 }
-#profile-role::before {
+#profile-role::before,
+#detail-role::before {
   content: "Role";
 }
 
-#profile-member-code {
+#profile-member-code,
+#detail-member-code {
   font-size: 18px;
   font-weight: 700;
   color: var(--color-primary);
@@ -440,12 +463,14 @@ select:focus {
   margin-bottom: 8px;
 }
 
-#profile-member-code::before {
+#profile-member-code::before,
+#detail-member-code::before {
   color: var(--color-primary);
   opacity: 0.7;
 }
 
-#profile-line-user-id {
+#profile-line-user-id,
+#detail-line-user-id {
   font-size: 11px;
   color: var(--color-text-muted);
   word-break: break-all;
@@ -617,4 +642,149 @@ select:focus {
 .staff-result-card button:disabled {
   background-color: var(--color-text-muted);
   cursor: not-allowed;
+}
+
+/* ---------- All Members (admin roster) ---------- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.back-link:hover {
+  color: var(--color-dark);
+}
+
+#all-members-count {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 20px;
+}
+
+#all-members-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+#all-members-filters button {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#all-members-filters button.active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.member-row:active {
+  transform: scale(0.98);
+}
+
+.member-row-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-row-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.member-row-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.member-row-code {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+.member-row-company {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-row-joined {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.member-row-joined p {
+  margin: 0;
+}
+
+.member-row-joined-label {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.member-row-joined-value {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.all-members-empty {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  padding: 24px 0;
 }

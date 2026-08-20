@@ -661,3 +661,71 @@ exports.searchMemberForCertificate = onRequest(
     return response.status(200).json({ success: true, members: members });
   },
 );
+
+// ดึงรายชื่อสมาชิกทั้งหมด สำหรับหน้า "All Members" ฝั่ง staff เท่านั้น
+// ใช้ตรรกะ auth เดียวกับ lookupMember และตรรกะรวมข้อมูลบริษัทแบบเดียวกับ getMyProfile
+exports.listAllMembers = onCall(async (request) => {
+  const lineIdToken = request.data.lineIdToken;
+  const lineResponse = await fetch("https://api.line.me/oauth2/v2.1/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `id_token=${lineIdToken}&client_id=2010746451`,
+  });
+
+  if (!lineResponse.ok) {
+    return { success: false, reason: "invalid_line_token" };
+  }
+  const lineData = await lineResponse.json();
+  const lineUserId = lineData.sub;
+
+  if (!STAFF_LINE_USER_IDS.includes(lineUserId)) {
+    return { success: false, reason: "not_staff" };
+  }
+
+  const db = admin.firestore();
+
+  const [membersSnapshot, companiesSnapshot] = await Promise.all([
+    db.collection("members").get(),
+    db.collection("companies").get(),
+  ]);
+
+  const companiesById = {};
+  companiesSnapshot.docs.forEach((doc) => {
+    companiesById[doc.id] = doc.data();
+  });
+
+  const members = membersSnapshot.docs.map((doc) => {
+    const memberData = doc.data();
+
+    if (memberData.memberType !== "corporate") {
+      return {
+        name: memberData.name,
+        phone: memberData.phone,
+        email: memberData.email,
+        memberType: memberData.memberType,
+        memberCode: memberData.memberCode,
+        category: memberData.category,
+        paymentSchedule: "Within 24 Hours",
+        createdAt: memberData.createdAt,
+        lineUserId: memberData.lineUserId,
+      };
+    }
+
+    const companyData = companiesById[memberData.companyId] || {};
+    return {
+      name: memberData.name,
+      phone: memberData.phone,
+      email: memberData.email,
+      memberType: memberData.memberType,
+      memberCode: memberData.memberCode,
+      role: memberData.role,
+      companyName: companyData.companyName,
+      category: companyData.category,
+      paymentSchedule: companyData.paymentSchedule,
+      createdAt: memberData.createdAt,
+      lineUserId: memberData.lineUserId,
+    };
+  });
+
+  return { success: true, members: members };
+});
