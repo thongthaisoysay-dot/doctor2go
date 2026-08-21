@@ -121,6 +121,7 @@ let previousStepId = null;
 
 const stepDisplayTypes = {
   step1: "flex",
+  "step-guide": "block",
   "step-invite": "block",
   step2: "block",
   step3: "block",
@@ -134,6 +135,7 @@ const stepDisplayTypes = {
 function findVisibleStepId() {
   const candidateIds = [
     "step1",
+    "step-guide",
     "step-invite",
     "step2",
     "step3",
@@ -151,6 +153,7 @@ function findVisibleStepId() {
 
 function hideAllSteps() {
   document.getElementById("step1").style.display = "none";
+  document.getElementById("step-guide").style.display = "none";
   document.getElementById("step-invite").style.display = "none";
   document.getElementById("step2").style.display = "none";
   document.getElementById("step3").style.display = "none";
@@ -233,6 +236,14 @@ document.getElementById("btn-corporate").addEventListener("click", function () {
   document.getElementById("input-category").innerHTML =
     "<option>Tour Company</option><option>Travel Agency</option><option>DMC</option><option>Hotel</option><option>Transportation</option><option>Other</option>";
 });
+
+document
+  .getElementById("btn-show-guide")
+  .addEventListener("click", function () {
+    previousStepId = findVisibleStepId();
+    hideAllSteps();
+    document.getElementById("step-guide").style.display = "block";
+  });
 
 //ตัวช่วยส่ง OTP ให้เบอร์ phoneNumber ใช้ร่วมกันทั้งฟอร์มสมัครปกติ (step2) และฟอร์มรับเชิญ (step-invite)
 async function sendOtp(phoneNumber) {
@@ -459,6 +470,10 @@ document
 
 document
   .getElementById("btn-back-from-member-detail")
+  .addEventListener("click", goBack);
+
+document
+  .getElementById("btn-back-from-guide")
   .addEventListener("click", goBack);
 
 let companySearchTimeout = null;

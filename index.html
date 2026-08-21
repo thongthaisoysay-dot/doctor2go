@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Doctortor2Go</title>
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
   </head>
   <body>
     <div id="app">
@@ -17,7 +17,178 @@
         
         <button id="btn-individual">Individual</button>
         <button id="btn-corporate">Company</button>
+
+        <button type="button" id="btn-show-guide" class="guide-entry-link">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.4 9a2.6 2.6 0 0 1 5 .9c0 1.7-2.4 2-2.4 3.6"></path>
+            <line x1="12" y1="16.8" x2="12" y2="16.81"></line>
+          </svg>
+          ไม่รู้จะสมัครยังไง? ดูวิธีสมัครที่นี่
+        </button>
       </div>
+
+      <div id="step-guide" style="display: none">
+        <button type="button" id="btn-back-from-guide" class="back-link">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          กลับ
+        </button>
+
+        <h2 class="guide-title">วิธีสมัครสมาชิก Doctor2GO</h2>
+        <p class="guide-subtitle">หน้าจอจริงของแอป พร้อมจุดที่ต้องระวัง</p>
+
+        <!-- Step 1 -->
+        <div class="guide-step-label">
+          <span class="guide-step-number">1</span>
+          <span>เลือกประเภทสมาชิก</span>
+        </div>
+        <div class="guide-panel">
+          <div class="guide-highlight">
+            <h3 class="guide-mini-title">Choose your account type</h3>
+            <div class="guide-mini-btn">Individual</div>
+            <div class="guide-mini-btn">Company</div>
+          </div>
+          <div class="guide-callout">แตะเลือกอันใดอันหนึ่งก่อนเลย</div>
+        </div>
+
+        <div class="guide-arrow">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="guide-step-label">
+          <span class="guide-step-number">2</span>
+          <span>กรอกข้อมูลส่วนตัว</span>
+        </div>
+        <div class="guide-panel">
+          <h3 class="guide-mini-title guide-mini-title--left">
+            Enter your details
+          </h3>
+          <div class="guide-mini-field">Full name (First - Last, as in ID)</div>
+          <div class="guide-highlight guide-highlight--tight">
+            <div class="guide-mini-field">Phone number</div>
+          </div>
+          <div class="guide-mini-field">Business type</div>
+          <div class="guide-mini-field">Email</div>
+          <div class="guide-mini-btn">Next</div>
+          <div class="guide-callout">
+            เบอร์โทรต้องขึ้นต้นด้วย 0 เช่น 0812345678<br />ห้ามใส่ +66
+            นำหน้า
+          </div>
+        </div>
+
+        <div class="guide-arrow">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="guide-step-label">
+          <span class="guide-step-number">3</span>
+          <span>กรอกรหัส OTP</span>
+        </div>
+        <div class="guide-panel guide-panel--center">
+          <p class="guide-mini-hint">We've sent an OTP to your phone</p>
+          <div class="guide-highlight">
+            <div class="guide-mini-otp">&bull;&bull;&bull;&bull;&bull;&bull;</div>
+            <div class="guide-mini-btn">Verify</div>
+          </div>
+          <div class="guide-callout">
+            รอ SMS 30&ndash;60 วิ ก่อนกด<br />ห้ามกด Verify รัวๆ
+          </div>
+        </div>
+
+        <div class="guide-arrow">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="guide-step-label">
+          <span class="guide-step-number">4</span>
+          <span>เสร็จสิ้น พร้อมใช้งาน!</span>
+        </div>
+        <div class="guide-panel guide-panel--center">
+          <h3 class="guide-mini-title">
+            Welcome to Doctor2GO Travel Network.
+          </h3>
+          <div class="guide-highlight guide-highlight--tight">
+            <div class="guide-mini-code">DG-000024</div>
+          </div>
+          <p class="guide-mini-hint">Individual &middot; Payment: Within 24 Hours</p>
+          <div class="guide-callout">
+            รอสักครู่ก่อนปิดแอปนะ<br />ระบบกำลังยืนยันกับ LINE
+          </div>
+        </div>
+
+        <div class="guide-footer">
+          <p>ยังติดปัญหาอยู่ไหม?</p>
+          <a
+            href="https://line.me/R/ti/p/%40578opdul"
+            target="_blank"
+            class="guide-line-btn"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#ffffff">
+              <path
+                d="M12 2C6.48 2 2 5.94 2 10.8c0 3.14 2.1 5.9 5.2 7.44-.17.63-.62 2.3-.71 2.66-.11.44.16.44.34.32.14-.1 2.24-1.52 3.15-2.14.65.09 1.32.14 2.02.14 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"
+              />
+            </svg>
+            แชทกับเราทาง LINE
+          </a>
+        </div>
+      </div>
+
       <div id="step-invite" style="display: none">
         <h2>You've been invited</h2>
         <p>Enter your details to join your company's account.</p>
@@ -217,6 +388,6 @@
       charset="utf-8"
       src="https://static.line-scdn.net/liff/edge/2/sdk.js"
     ></script>
-    <script type="module" src="app.js?v=8"></script>
+    <script type="module" src="app.js?v=9"></script>
   </body>
 </html>
