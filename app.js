@@ -313,6 +313,9 @@ document
       document.getElementById("step3").style.display = "block";
     } catch (error) {
       console.log(error);
+      showAlert(
+        "Couldn't send the verification code. Please check your phone number (e.g. 0812345678) and try again.",
+      );
     }
   });
 
@@ -339,6 +342,9 @@ document
       document.getElementById("step3").style.display = "block";
     } catch (error) {
       console.log(error);
+      showAlert(
+        "Couldn't send the verification code. Please check your phone number (e.g. 0812345678) and try again.",
+      );
     }
   });
 
@@ -409,6 +415,9 @@ document
       }
     } catch (error) {
       console.log(error);
+      showAlert(
+        "Incorrect or expired code. Please check the code and try again.",
+      );
     }
   });
 
@@ -655,6 +664,7 @@ document
       }
     } catch (error) {
       console.log(error);
+      showAlert("Couldn't create an invite link. Please try again.");
     }
   });
 let allMembersData = [];
