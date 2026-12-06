@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor2Go</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        background: #0d1a4a;
+      }
+
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100svh;
+        background-image: url("Blackground-1.png");
+        background-size: cover;
+        background-position: 70% top;
+        background-repeat: no-repeat;
+      }
+
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 10px 16px;
+      }
+
+      .logo img {
+        margin-top: -40px;
+        height: 160px;
+        width: auto;
+        display: block;
+      }
+
+      /* TH | EN + Hamburger */
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-top: 35px;
+      }
+
+      .lang-btn {
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a1a2e;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+      }
+
+      .lang-btn span {
+        cursor: pointer;
+        color: #1a1a2e;
+      }
+
+      .lang-btn span.active {
+        color: #c0392b;
+      }
+
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 26px;
+        height: 3px;
+        background: #1a1a2e;
+        border-radius: 2px;
+      }
+
+      /* ── CONTENT ── */
+      .content {
+        position: absolute;
+        top: 20vh;
+        left: 20px;
+        right: 20px;
+      }
+
+      .headline {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 0.95;
+        color: #1a1a5e;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .subline-stay {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-weight: 900;
+        font-size: 22px;
+        color: #1a1a5e;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        line-height: 1.3;
+      }
+
+      .subline-come {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 22px;
+        color: #c0392b;
+        text-transform: uppercase;
+        line-height: 1.3;
+        display: inline-block;
+        transform: scaleX(0.72);
+        transform-origin: left;
+      }
+
+      .divider {
+        width: 44px;
+        height: 3px;
+        background: #c0392b;
+        border-radius: 2px;
+        margin: 10px 0 14px;
+      }
+
+      .thai-text {
+        font-family: "Kanit", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1a5e;
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      /* fade ขอบล่าง section 1 */
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to bottom, transparent, #fff);
+      }
+
+      .hero2 {
+        background-image: url("Blackground-2.png");
+        background-position: center top;
+      }
+
+      /* ── SECTION 3 CONTENT ── */
+      .content3 {
+        position: absolute;
+        top: 7vh;
+        left: 14px;
+        width: 75%;
+        z-index: 2;
+      }
+
+      .headline3 {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 38px;
+        line-height: 1;
+        color: #1a1a5e;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        /* text-indent: 20px; */
+      }
+
+      .divider3 {
+        width: 44px;
+        height: 3px;
+        background: #c0392b;
+        border-radius: 2px;
+        margin: 12px 0 14px;
+      }
+
+      .thai-text3 {
+        font-family: "Kanit", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a5e;
+        line-height: 1.7;
+      }
+
+      .location-icons {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+        margin-left: -14px;
+      }
+
+      .location-icons img {
+        height: 7.5vh;
+        width: 7.5vh;
+        object-fit: contain;
+        opacity: 1;
+      }
+
+      .location-icons .icon-home {
+        height: 9.5vh;
+        width: 9.5vh;
+      }
+
+      .hero4 {
+        background-image: url("./Blackground-4..png");
+        /* background-position: center top; */
+        background-position: 100% top;
+      }
+
+      /* ── SECTION 4 CONTENT ── */
+      .content4 {
+        position: absolute;
+        top: 12vh;
+        left: 20px;
+        right: 20px;
+        width: auto;
+        z-index: 2;
+      }
+
+      .headline4 {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 38px;
+        line-height: 1;
+        color: #1a1a5e;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .divider4 {
+        width: 44px;
+        height: 3px;
+        background: #c0392b;
+        border-radius: 2px;
+        margin: 12px 0 14px;
+      }
+
+      .thai-text4 {
+        font-family: "Kanit", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a5e;
+        line-height: 1.7;
+      }
+
+      .hero5 {
+        background-image: url("./Blackground-5.png");
+        background-size: cover;
+        background-position: center top;
+      }
+
+      .thai-text5 {
+        position: absolute;
+        top: 25vh;
+        left: 20px;
+        right: 20px;
+        z-index: 2;
+        font-family: "Kanit", sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.7;
+      }
+
+      .tel-sec5 {
+        position: absolute;
+        bottom: 4vh;
+        left: 16px;
+        width: 70%;
+        z-index: 2;
+      }
+
+      .logo-sec5 {
+        position: absolute;
+        top: 38vh;
+        left: -26px;
+        width: 65%;
+        z-index: 2;
+      }
+
+      .head5-img {
+        position: absolute;
+        top: 7vh;
+        left: 0;
+        width: 100%;
+        z-index: 2;
+        /* ไม่ใช้ blend mode — ทดสอบสี original */
+      }
+
+      /* fade ขอบล่าง section 4 → เข้าสู่สีน้ำเงินเข้มของ section 5 */
+      .hero4::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 160px;
+        background: linear-gradient(to bottom, transparent, #0d1a4a);
+      }
+
+      /* fade ขอบบน section 5 */
+      .hero5::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: linear-gradient(to top, transparent, #0d1a4a);
+        z-index: 1;
+      }
+
+      /* fade ขอบล่าง section 5 — ทับฝ้าขาวของรูปพื้นหลัง */
+      .hero5::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 220px;
+        background: linear-gradient(to bottom, transparent, #0d1a4a);
+        z-index: 1;
+      }
+
+      /* fade ขอบล่าง section 3 */
+      .hero3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to bottom, transparent, #fff);
+      }
+
+      /* fade ขอบบน section 4 */
+      .hero4::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to top, transparent, #fff);
+        z-index: 1;
+      }
+
+      /* fade ขอบล่าง section 2 */
+      .hero2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to bottom, transparent, #fff);
+      }
+
+      .hero3 {
+        background-image: url("Blackground-3.png");
+        background-position: center top;
+      }
+
+      /* fade ขอบบน section 3 */
+      .hero3::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to top, transparent, #fff);
+        z-index: 1;
+      }
+
+      /* fade ขอบบน section 2 */
+      .hero2::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        background: linear-gradient(to top, transparent, #fff);
+        z-index: 1;
+      }
+
+      /* ── SECTION 2 CONTENT ── */
+      .content2 {
+        position: absolute;
+        top: 40px;
+        right: 16px;
+        width: 55%;
+        z-index: 2;
+      }
+
+      .headline2 {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 38px;
+        line-height: 1;
+        color: #1a1a5e;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .subline2 {
+        font-family: "Arial Black", Arial, sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-size: 22px;
+        color: #c0392b;
+        text-transform: uppercase;
+        line-height: 1.2;
+        transform: scaleX(0.85);
+        transform-origin: left;
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .divider2 {
+        width: 44px;
+        height: 3px;
+        background: #c0392b;
+        border-radius: 2px;
+        margin: 10px 0 12px;
+      }
+
+      .thai-text2 {
+        font-family: "Kanit", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a5e;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .social-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .social-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-decoration: none;
+        color: #1a1a2e;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .social-icon-img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+
+      .social-sep {
+        width: 1px;
+        height: 40px;
+        background: #ccc;
+      }
+
+      .btn-get-doctor-img img {
+        width: 260px;
+        filter: drop-shadow(0px 6px 14px rgba(192, 57, 43, 0.4));
+      }
+
+      .btn-get-doctor {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 16px rgba(192, 57, 43, 0.4);
+        background: #c0392b;
+        color: #fff;
+        font-family: "Arial Black", Arial, sans-serif;
+        font-weight: 900;
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 13px 24px;
+        border-radius: 25px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      /* ── HAMBURGER MENU ── */
+      .menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .menu-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 75%;
+        max-width: 300px;
+        height: 100%;
+        background: #fff;
+        z-index: 101;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding: 60px 30px 40px;
+      }
+      .menu-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .menu-drawer.open {
+        transform: translateX(0);
+      }
+      /* ── X ── */
+      .menu-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 32px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #1a1a2e;
+        line-height: 1;
+      }
+      .menu-list {
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      .menu-item {
+        display: block;
+        padding: 18px 0;
+        font-family: "Arial Black", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: #1a1a2e;
+        text-decoration: none;
+        border-bottom: 1px solid #eee;
+        text-transform: uppercase;
+      }
+      .btn-menu-doctor {
+        display: inline-block;
+        margin-top: 30px;
+        background: #c0392b;
+        color: #fff;
+        padding: 13px 24px;
+        border-radius: 25px;
+        border-bottom: none;
+        letter-spacing: 2px;
+      }
+      .btn-menu-img {
+        width: 200px;
+        margin-top: 20px;
+        filter: drop-shadow(0px 4px 10px rgba(192, 57, 43, 0.4));
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      /*---GET A DOCTOR BUTTON Effect ---*/
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      .btn-get-doctor-img img {
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="header">
+        <div class="logo">
+          <a href="index.html">
+            <img src="Doctor2Go.png" alt="Doctor2Go" />
+          </a>
+        </div>
+
+        <div class="nav-right">
+          <div class="lang-btn">
+            <span class="lang-th active" onclick="setLang('th')">TH</span> |
+            <span class="lang-en" onclick="setLang('en')">EN</span>
+          </div>
+          <button class="hamburger" aria-label="เมนู">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <!-- /header -->
+
+      <div class="content">
+        <div class="headline">FEELING<br />SICK?</div>
+        <div class="subline-stay">STAY HOME.</div>
+        <div class="subline-come">WE'LL COME TO YOU.</div>
+        <div class="divider"></div>
+        <div class="thai-text"
+          data-th="ไม่สบาย ไม่ต้องออกจากบ้าน<br />ให้หมอมาหาคุณ"
+          data-en="Not feeling well? Stay home.<br />Let the doctor come to you.">
+          ไม่สบาย ไม่ต้องออกจากบ้าน<br />
+          ให้หมอมาหาคุณ
+        </div>
+        <a href="getadoctor.html" class="btn-get-doctor-img">
+          <img src="About-Us/GET A DOCTOR.png" alt="GET A DOCTOR" />
+        </a>
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION 2 ══════════ -->
+    <div class="hero hero2" id="how-it-works">
+      <div class="content2">
+        <div class="headline2">GET HELP.</div>
+        <div class="subline2">JUST A TAP AWAY.</div>
+        <div class="divider2"></div>
+        <div class="thai-text2"
+          data-th="ติดต่อเราได้ง่าย ๆ<br />ผ่านช่องทางที่คุณสะดวก"
+          data-en="Contact us easily<br />through your preferred channel.">
+          ติดต่อเราได้ง่าย ๆ<br />
+          ผ่านช่องทางที่คุณสะดวก
+        </div>
+        <div class="social-row">
+          <a href="#" class="social-btn">
+            <img src="Line.png" class="social-icon-img" alt="LINE" />
+            <span>LINE</span>
+          </a>
+          <div class="social-sep"></div>
+          <a href="#" class="social-btn">
+            <img src="What app.png" class="social-icon-img" alt="WhatsApp" />
+            <span>WhatsApp</span>
+          </a>
+          <div class="social-sep"></div>
+          <a href="#" class="social-btn">
+            <img src="W-Chat.png" class="social-icon-img" alt="WeChat" />
+            <span>WeChat</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- ══════════ SECTION 3 ══════════ -->
+    <div class="hero hero3">
+      <div class="content3">
+        <div class="headline3">A DOCTOR<br />COMES<br />TO YOU.</div>
+
+        <div class="divider3"></div>
+        <div class="thai-text3"
+          data-th="ทีมแพทย์เดินทางไปพบคุณ<br />ที่บ้าน คอนโด หรือโรงแรม"
+          data-en="Our doctors travel to you<br />at home, condo, or hotel.">
+          ทีมแพทย์เดินทางไปพบคุณ<br />
+          ที่บ้าน คอนโด หรือโรงแรม
+        </div>
+        <div class="location-icons">
+          <img src="Loga-noneBG-HOme.png" alt="บ้าน" class="icon-home" />
+          <img src="Loga-noneBG-Condo.png" alt="คอนโด" />
+          <img src="Loga-noneBG-Hotel.png" alt="โรงแรม" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SECTION 4 ══════════ -->
+    <div class="hero hero4">
+      <div class="content4">
+        <div class="headline4">QUALITY CARE<br />AT YOUR PLACE.</div>
+        <div class="divider4"></div>
+        <div class="thai-text4"
+          data-th="รับการตรวจ วินิจฉัย และดูแลรักษา<br />โดยแพทย์มืออาชีพ"
+          data-en="Receive examination, diagnosis,<br />and treatment by professional doctors.">
+          รับการตรวจ วินิจฉัย และดูแลรักษา<br />
+          โดยแพทย์มืออาชีพ
+        </div>
+      </div>
+    </div>
+    <!-- ══════════ SECTION 5 ══════════ -->
+    <div class="hero hero5">
+      <img src="Head-5.png" class="head5-img" alt="" />
+      <div class="thai-text5"
+        data-th="ดูแลสุขภาพคุณ ให้กลับมาใช้ชีวิตได้เต็มที่<br />กับ Doctor2GO"
+        data-en="We take care of your health<br />so you can live life to the fullest with Doctor2GO.">
+        ดูแลสุขภาพคุณ ให้กลับมาใช้ชีวิตได้เต็มที่<br />กับ Doctor2GO
+      </div>
+      <img src="LOGO-sec5.png" class="logo-sec5" alt="" />
+      <a href="tel:+66856630663"
+        ><img src="Tel-5.png" class="tel-sec5" alt="โทร +66 85 663 0 663"
+      /></a>
+    </div>
+    <!-- ══════════ HAMBURGER MENU ══════════ -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="menu-drawer" id="menuDrawer">
+      <button class="menu-close" id="menuClose">&times;</button>
+      <ul class="menu-list">
+        <li>
+          <a href="index.html#how-it-works" class="menu-item">How It Works</a>
+        </li>
+        <li><a href="./about.html" class="menu-item">About Us</a></li>
+        <li>
+          <a href="getadoctor.html">
+            <img
+              src="About-Us/GET A DOCTOR.png"
+              alt="GET A DOCTOR"
+              class="btn-menu-img"
+            />
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+  <script>
+    const hamburger = document.querySelector(".hamburger");
+    const overlay = document.getElementById("menuOverlay");
+    const drawer = document.getElementById("menuDrawer");
+    const closeBtn = document.getElementById("menuClose");
+
+    function openMenu() {
+      overlay.classList.add("open");
+      drawer.classList.add("open");
+    }
+
+    function closeMenu() {
+      overlay.classList.remove("open");
+      drawer.classList.remove("open");
+    }
+
+    hamburger.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    overlay.addEventListener("click", closeMenu);
+
+    function setLang(lang) {
+      document.querySelectorAll('[data-th]').forEach(el => {
+        el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.th;
+      });
+      document.querySelector('.lang-th').classList.toggle('active', lang === 'th');
+      document.querySelector('.lang-en').classList.toggle('active', lang === 'en');
+      localStorage.setItem('lang', lang);
+    }
+
+    const savedLang = localStorage.getItem('lang');
+    if (savedLang === 'en') setLang('en');
+  </script>
+</html>

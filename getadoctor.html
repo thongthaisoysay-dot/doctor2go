@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get A Doctor — Doctor2Go</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+      }
+
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100svh;
+        background-image: url("Get-A-DOCTOR/GetDoctor-BG.png");
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+
+      .header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 10px 16px;
+      }
+
+      .logo img {
+        margin-top: -40px;
+        height: 160px;
+        width: auto;
+        display: block;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-top: 35px;
+      }
+
+      .lang-btn {
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a1a2e;
+        text-decoration: none;
+        letter-spacing: 0.5px;
+      }
+
+      .lang-btn span {
+        cursor: pointer;
+        color: #1a1a2e;
+      }
+
+      .lang-btn span.active {
+        color: #c0392b;
+      }
+
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 26px;
+        height: 3px;
+        background: #1a1a2e;
+        border-radius: 2px;
+      }
+
+      /* ── HAMBURGER MENU ── */
+      .menu-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+
+      .menu-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 75%;
+        max-width: 300px;
+        height: 100%;
+        background: #fff;
+        z-index: 101;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding: 60px 30px 40px;
+      }
+
+      .menu-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .menu-drawer.open {
+        transform: translateX(0);
+      }
+
+      .menu-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 32px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #1a1a2e;
+        line-height: 1;
+      }
+
+      .menu-list {
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      .menu-item {
+        display: block;
+        padding: 18px 0;
+        font-family: "Arial Black", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: #1a1a2e;
+        text-decoration: none;
+        border-bottom: 1px solid #eee;
+        text-transform: uppercase;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      .btn-menu-img {
+        width: 200px;
+        margin-top: 20px;
+        filter: drop-shadow(0px 4px 10px rgba(192, 57, 43, 0.4));
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      .head-img {
+        position: absolute;
+        top: 9vh;
+        left: 0;
+        width: 100%;
+        z-index: 2;
+      }
+
+      .thai-text {
+        position: absolute;
+        top: 24vh;
+        left: 20px;
+        right: 20px;
+        z-index: 2;
+        font-family: "Kanit", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: #1a1a2e;
+        line-height: 1.6;
+      }
+
+      .tel-btn {
+        position: absolute;
+        bottom: 10vh;
+        left: 16px;
+        right: 16px;
+        z-index: 2;
+        animation: pulse 1.8s ease-in-out infinite;
+        filter: drop-shadow(0px 6px 14px rgba(0, 0, 0, 0.25));
+      }
+
+      .tel-btn img {
+        width: 100%;
+        display: block;
+      }
+
+      .qr-row {
+        position: absolute;
+        top: 62vh;
+        left: 12px;
+        right: 12px;
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+      }
+
+      .qr-card {
+        flex: 1;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        padding: 10px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .qr-card img {
+        width: 100%;
+        object-fit: contain;
+      }
+
+      .qr-label {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <img src="Get-A-DOCTOR/Getadoctor-Head.png" class="head-img" alt="" />
+      <div class="qr-row">
+        <div class="qr-card">
+          <img src="Get-A-DOCTOR/QR-line.png" alt="LINE" />
+          <span class="qr-label">LINE</span>
+        </div>
+        <div class="qr-card">
+          <img src="Get-A-DOCTOR/QR-Wechat.png" alt="WeChat" />
+          <span class="qr-label">WeChat</span>
+        </div>
+        <div class="qr-card">
+          <img src="Get-A-DOCTOR/QR-whatsapp.png" alt="WhatsApp" />
+          <span class="qr-label">WhatsApp</span>
+        </div>
+      </div>
+
+      <a href="tel:+66856630663" class="tel-btn">
+        <img src="Get-A-DOCTOR/Tel-Getadoctor.png" alt="ติดต่อเรา" />
+      </a>
+      <div
+        class="thai-text"
+        data-th="ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก"
+        data-en="Contact us easily through your preferred channel."
+      >
+        ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก
+      </div>
+      <div class="header">
+        <div class="logo">
+          <a href="index.html">
+            <img src="Doctor2Go.png" alt="Doctor2Go" />
+          </a>
+        </div>
+        <div class="nav-right">
+          <div class="lang-btn">
+            <span class="lang-th active" onclick="setLang('th')">TH</span> |
+            <span class="lang-en" onclick="setLang('en')">EN</span>
+          </div>
+          <button class="hamburger" aria-label="เมนู">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="menu-drawer" id="menuDrawer">
+      <button class="menu-close" id="menuClose">&times;</button>
+      <ul class="menu-list">
+        <li>
+          <a href="index.html#how-it-works" class="menu-item">How It Works</a>
+        </li>
+        <li><a href="about.html" class="menu-item">About Us</a></li>
+        <li>
+          <a href="getadoctor.html">
+            <img
+              src="About-Us/GET A DOCTOR.png"
+              alt="GET A DOCTOR"
+              class="btn-menu-img"
+            />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const overlay = document.getElementById("menuOverlay");
+      const drawer = document.getElementById("menuDrawer");
+      const closeBtn = document.getElementById("menuClose");
+
+      function openMenu() {
+        overlay.classList.add("open");
+        drawer.classList.add("open");
+      }
+      function closeMenu() {
+        overlay.classList.remove("open");
+        drawer.classList.remove("open");
+      }
+
+      hamburger.addEventListener("click", openMenu);
+      closeBtn.addEventListener("click", closeMenu);
+      overlay.addEventListener("click", closeMenu);
+
+      function setLang(lang) {
+        document.querySelectorAll("[data-th]").forEach((el) => {
+          el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.th;
+        });
+        document
+          .querySelector(".lang-th")
+          .classList.toggle("active", lang === "th");
+        document
+          .querySelector(".lang-en")
+          .classList.toggle("active", lang === "en");
+        localStorage.setItem("lang", lang);
+      }
+
+      const savedLang = localStorage.getItem("lang");
+      if (savedLang === "en") setLang("en");
+    </script>
+  </body>
+</html>
