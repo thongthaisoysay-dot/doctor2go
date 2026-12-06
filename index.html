@@ -26,7 +26,7 @@
       .hero {
         position: relative;
         width: 100%;
-        height: 100svh;
+        height: calc(var(--vh) * 100);
         background-image: url("Blackground-1.png");
         background-size: cover;
         background-position: 70% top;
@@ -98,7 +98,7 @@
       /* ── CONTENT ── */
       .content {
         position: absolute;
-        top: 20vh;
+        top: calc(var(--vh) * 20);
         left: 20px;
         right: 20px;
       }
@@ -173,7 +173,7 @@
       /* ── SECTION 3 CONTENT ── */
       .content3 {
         position: absolute;
-        top: 7vh;
+        top: calc(var(--vh) * 7);
         left: 14px;
         width: 75%;
         z-index: 2;
@@ -216,15 +216,15 @@
       }
 
       .location-icons img {
-        height: 7.5vh;
-        width: 7.5vh;
+        height: calc(var(--vh) * 7.5);
+        width: calc(var(--vh) * 7.5);
         object-fit: contain;
         opacity: 1;
       }
 
       .location-icons .icon-home {
-        height: 9.5vh;
-        width: 9.5vh;
+        height: calc(var(--vh) * 9.5);
+        width: calc(var(--vh) * 9.5);
       }
 
       .hero4 {
@@ -236,7 +236,7 @@
       /* ── SECTION 4 CONTENT ── */
       .content4 {
         position: absolute;
-        top: 12vh;
+        top: calc(var(--vh) * 12);
         left: 20px;
         right: 20px;
         width: auto;
@@ -278,7 +278,7 @@
 
       .thai-text5 {
         position: absolute;
-        top: 25vh;
+        top: calc(var(--vh) * 25);
         left: 20px;
         right: 20px;
         z-index: 2;
@@ -291,7 +291,7 @@
 
       .tel-sec5 {
         position: absolute;
-        bottom: 4vh;
+        bottom: calc(var(--vh) * 4);
         left: 16px;
         width: 70%;
         z-index: 2;
@@ -299,7 +299,7 @@
 
       .logo-sec5 {
         position: absolute;
-        top: 38vh;
+        top: calc(var(--vh) * 38);
         left: -26px;
         width: 65%;
         z-index: 2;
@@ -307,7 +307,7 @@
 
       .head5-img {
         position: absolute;
-        top: 7vh;
+        top: calc(var(--vh) * 7);
         left: 0;
         width: 100%;
         z-index: 2;
@@ -721,7 +721,7 @@
       </div>
       <img src="LOGO-sec5.png" class="logo-sec5" alt="" />
       <a href="tel:+66856630663"
-        ><img src="Tel-5.png" class="tel-sec5" alt="โทร +66 85 663 0 663"
+        ><img src="Tel.5.png" class="tel-sec5" alt="โทร +66 85 663 0 663"
       /></a>
     </div>
     <!-- ══════════ HAMBURGER MENU ══════════ -->
@@ -746,6 +746,9 @@
     </nav>
   </body>
   <script>
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+
     const hamburger = document.querySelector(".hamburger");
     const overlay = document.getElementById("menuOverlay");
     const drawer = document.getElementById("menuDrawer");

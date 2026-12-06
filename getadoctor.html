@@ -25,7 +25,7 @@
       .hero {
         position: relative;
         width: 100%;
-        height: 100svh;
+        height: calc(var(--vh) * 100);
         background-image: url("Get-A-DOCTOR/GetDoctor-BG.png");
         background-size: cover;
         background-position: center top;
@@ -174,7 +174,7 @@
 
       .head-img {
         position: absolute;
-        top: 9vh;
+        top: calc(var(--vh) * 9);
         left: 0;
         width: 100%;
         z-index: 2;
@@ -182,7 +182,7 @@
 
       .thai-text {
         position: absolute;
-        top: 24vh;
+        top: calc(var(--vh) * 26);
         left: 20px;
         right: 20px;
         z-index: 2;
@@ -195,7 +195,7 @@
 
       .tel-btn {
         position: absolute;
-        bottom: 10vh;
+        bottom: calc(var(--vh) * 10);
         left: 16px;
         right: 16px;
         z-index: 2;
@@ -211,7 +211,7 @@
 
       .qr-row {
         position: absolute;
-        top: 61vh;
+        top: calc(var(--vh) * 61);
         left: 12px;
         right: 12px;
         z-index: 2;
@@ -224,7 +224,7 @@
         background: #fff;
         border-radius: 14px;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-        padding: 10px 8px;
+        padding: 10px 10px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -233,6 +233,7 @@
 
       .qr-card img {
         width: 100%;
+        max-width: 75px;
         object-fit: contain;
       }
 
@@ -311,7 +312,8 @@
     </nav>
 
     <script>
-      const hamburger = document.querySelector(".hamburger");
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty("--vh", `${vh}px`);
       const overlay = document.getElementById("menuOverlay");
       const drawer = document.getElementById("menuDrawer");
       const closeBtn = document.getElementById("menuClose");
