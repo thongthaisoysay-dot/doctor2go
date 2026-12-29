@@ -606,10 +606,150 @@
       .btn-get-doctor-img img {
         animation: pulse 1.8s ease-in-out infinite;
       }
+
+      .icons4-desk {
+        display: none;
+      }
+
+      /* ── DESKTOP / TABLET ── */
+      @media (min-width: 768px) {
+        /* Section 1 */
+        .hero1 {
+          background-image: url("Desktop-BG/BG1-desk.png");
+          background-position: right center;
+        }
+        .content {
+          top: 50%;
+          transform: translateY(-50%);
+          left: 5%;
+          width: 45%;
+        }
+        .headline {
+          font-size: 72px;
+        }
+        .subline-stay,
+        .subline-come {
+          font-size: 32px;
+        }
+        .thai-text {
+          font-size: 20px;
+        }
+        .btn-get-doctor-img img {
+          width: 300px;
+        }
+
+        /* Section 2 */
+        .hero2 {
+          background-image: url("Desktop-BG/BG2-desk.png");
+          background-position: left center;
+        }
+        .content2 {
+          top: 40%;
+          transform: translateY(-50%);
+          right: 5%;
+          left: auto;
+          width: 48%;
+        }
+        .headline2 {
+          font-size: 72px;
+        }
+        .subline2 {
+          font-size: 36px;
+        }
+        .thai-text2 {
+          font-size: 22px;
+        }
+
+        /* Section 3 */
+        .hero3 {
+          background-image: url("Desktop-BG/BG3-desk.png");
+          background-position: right center;
+        }
+        .content3 {
+          top: 50%;
+          transform: translateY(-50%);
+          left: 5%;
+          width: 40%;
+        }
+        .headline3 {
+          font-size: 72px;
+        }
+        .thai-text3 {
+          font-size: 22px;
+        }
+        .location-icons img {
+          height: calc(var(--vh) * 10);
+          width: calc(var(--vh) * 10);
+        }
+        .location-icons .icon-home {
+          height: calc(var(--vh) * 12);
+          width: calc(var(--vh) * 12);
+        }
+
+        /* Section 4 */
+        .hero4 {
+          background-image: url("Desktop-BG/BG4-desk.png");
+          background-position: right center;
+        }
+        .content4 {
+          top: 30%;
+          transform: translateY(-50%);
+          left: 5%;
+          width: 42%;
+        }
+        .headline4 {
+          font-size: 72px;
+        }
+        .thai-text4 {
+          font-size: 22px;
+        }
+        .icons4-desk {
+          display: block;
+          position: absolute;
+          bottom: 20%;
+          left: 3%;
+          width: 30%;
+          z-index: 2;
+        }
+
+        /* Section 5 */
+        .hero5 {
+          background-image: url("Desktop-BG/BG5-desk.png");
+          background-position: right center;
+        }
+
+        .head5-img {
+          top: 8%;
+          left: 5%;
+          width: 40%;
+        }
+
+        .thai-text5 {
+          top: 45%;
+          transform: translateY(-50%);
+          left: 5%;
+          right: auto;
+          width: 42%;
+          font-size: 22px;
+        }
+
+        .logo-sec5 {
+          top: auto;
+          bottom: 20%;
+          left: 5%;
+          width: 20%;
+        }
+
+        .tel-sec5 {
+          bottom: 6%;
+          left: 5%;
+          width: 28%;
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="hero">
+    <div class="hero hero1">
       <div class="header">
         <div class="logo">
           <a href="index.html">
@@ -636,9 +776,11 @@
         <div class="subline-stay">STAY HOME.</div>
         <div class="subline-come">WE'LL COME TO YOU.</div>
         <div class="divider"></div>
-        <div class="thai-text"
+        <div
+          class="thai-text"
           data-th="ไม่สบาย ไม่ต้องออกจากบ้าน<br />ให้หมอมาหาคุณ"
-          data-en="Not feeling well? Stay home.<br />Let the doctor come to you.">
+          data-en="Not feeling well? Stay home.<br />Let the doctor come to you."
+        >
           ไม่สบาย ไม่ต้องออกจากบ้าน<br />
           ให้หมอมาหาคุณ
         </div>
@@ -654,9 +796,11 @@
         <div class="headline2">GET HELP.</div>
         <div class="subline2">JUST A TAP AWAY.</div>
         <div class="divider2"></div>
-        <div class="thai-text2"
+        <div
+          class="thai-text2"
           data-th="ติดต่อเราได้ง่าย ๆ<br />ผ่านช่องทางที่คุณสะดวก"
-          data-en="Contact us easily<br />through your preferred channel.">
+          data-en="Contact us easily<br />through your preferred channel."
+        >
           ติดต่อเราได้ง่าย ๆ<br />
           ผ่านช่องทางที่คุณสะดวก
         </div>
@@ -684,9 +828,11 @@
         <div class="headline3">A DOCTOR<br />COMES<br />TO YOU.</div>
 
         <div class="divider3"></div>
-        <div class="thai-text3"
+        <div
+          class="thai-text3"
           data-th="ทีมแพทย์เดินทางไปพบคุณ<br />ที่บ้าน คอนโด หรือโรงแรม"
-          data-en="Our doctors travel to you<br />at home, condo, or hotel.">
+          data-en="Our doctors travel to you<br />at home, condo, or hotel."
+        >
           ทีมแพทย์เดินทางไปพบคุณ<br />
           ที่บ้าน คอนโด หรือโรงแรม
         </div>
@@ -703,20 +849,25 @@
       <div class="content4">
         <div class="headline4">QUALITY CARE<br />AT YOUR PLACE.</div>
         <div class="divider4"></div>
-        <div class="thai-text4"
+        <div
+          class="thai-text4"
           data-th="รับการตรวจ วินิจฉัย และดูแลรักษา<br />โดยแพทย์มืออาชีพ"
-          data-en="Receive examination, diagnosis,<br />and treatment by professional doctors.">
+          data-en="Receive examination, diagnosis,<br />and treatment by professional doctors."
+        >
           รับการตรวจ วินิจฉัย และดูแลรักษา<br />
           โดยแพทย์มืออาชีพ
         </div>
       </div>
+      <img src="Desktop-BG/BG4-1-desk.png" alt="" class="icons4-desk" />
     </div>
     <!-- ══════════ SECTION 5 ══════════ -->
     <div class="hero hero5">
       <img src="Head-5.png" class="head5-img" alt="" />
-      <div class="thai-text5"
+      <div
+        class="thai-text5"
         data-th="ดูแลสุขภาพคุณ ให้กลับมาใช้ชีวิตได้เต็มที่<br />กับ Doctor2GO"
-        data-en="We take care of your health<br />so you can live life to the fullest with Doctor2GO.">
+        data-en="We take care of your health<br />so you can live life to the fullest with Doctor2GO."
+      >
         ดูแลสุขภาพคุณ ให้กลับมาใช้ชีวิตได้เต็มที่<br />กับ Doctor2GO
       </div>
       <img src="LOGO-sec5.png" class="logo-sec5" alt="" />
@@ -747,7 +898,7 @@
   </body>
   <script>
     const vh = window.innerHeight * 0.01;
-    document.documentElement.style.setProperty('--vh', `${vh}px`);
+    document.documentElement.style.setProperty("--vh", `${vh}px`);
 
     const hamburger = document.querySelector(".hamburger");
     const overlay = document.getElementById("menuOverlay");
@@ -769,15 +920,19 @@
     overlay.addEventListener("click", closeMenu);
 
     function setLang(lang) {
-      document.querySelectorAll('[data-th]').forEach(el => {
-        el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.th;
+      document.querySelectorAll("[data-th]").forEach((el) => {
+        el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.th;
       });
-      document.querySelector('.lang-th').classList.toggle('active', lang === 'th');
-      document.querySelector('.lang-en').classList.toggle('active', lang === 'en');
-      localStorage.setItem('lang', lang);
+      document
+        .querySelector(".lang-th")
+        .classList.toggle("active", lang === "th");
+      document
+        .querySelector(".lang-en")
+        .classList.toggle("active", lang === "en");
+      localStorage.setItem("lang", lang);
     }
 
-    const savedLang = localStorage.getItem('lang');
-    if (savedLang === 'en') setLang('en');
+    const savedLang = localStorage.getItem("lang");
+    if (savedLang === "en") setLang("en");
   </script>
 </html>

@@ -243,35 +243,108 @@
         font-weight: 700;
         color: #1a1a2e;
       }
+
+      .desk-right {
+        display: contents;
+      }
+
+      /* ── DESKTOP / TABLET ── */
+      @media (min-width: 768px) {
+        .hero {
+          background-image: url("Desktop-BG/Desktop-BG-Get-A-Doctor/Get-a-Doctor1.png");
+          background-position: left center;
+        }
+
+        /* flex wrapper อยู่ขวา ครอบทุก element */
+        .desk-right {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          position: absolute;
+          top: 5%;
+          bottom: 22%;
+          right: 2%;
+          width: 39%;
+          z-index: 2;
+        }
+
+        /* reset mobile absolute positioning */
+        .head-img {
+          position: static;
+          width: 100%;
+          top: auto;
+          left: auto;
+        }
+
+        .thai-text {
+          position: static;
+          top: auto;
+          bottom: auto;
+          left: auto;
+          right: auto;
+          width: 100%;
+          font-size: 18px;
+          align-self: flex-end;
+          text-align: right;
+        }
+
+        .qr-row {
+          position: static;
+          top: auto;
+          bottom: auto;
+          left: auto;
+          right: auto;
+          width: 100%;
+        }
+
+        .tel-btn {
+          position: static;
+          top: auto;
+          bottom: auto;
+          left: auto;
+          right: auto;
+          width: 80%;
+          animation: none;
+          align-self: center;
+        }
+
+        .tel-btn img {
+          width: 100%;
+          margin: 0;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="hero">
-      <img src="Get-A-DOCTOR/Getadoctor-Head.png" class="head-img" alt="" />
-      <div class="qr-row">
-        <div class="qr-card">
-          <img src="Get-A-DOCTOR/QR-line.png" alt="LINE" />
-          <span class="qr-label">LINE</span>
+      <div class="desk-right">
+        <img src="Get-A-DOCTOR/Getadoctor-Head.png" class="head-img" alt="" />
+        <div
+          class="thai-text"
+          data-th="ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก"
+          data-en="Contact us easily through your preferred channel."
+        >
+          ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก
         </div>
-        <div class="qr-card">
-          <img src="Get-A-DOCTOR/QR-Wechat.png" alt="WeChat" />
-          <span class="qr-label">WeChat</span>
+        <div class="qr-row">
+          <div class="qr-card">
+            <img src="Get-A-DOCTOR/QR-line.png" alt="LINE" />
+            <span class="qr-label">LINE</span>
+          </div>
+          <div class="qr-card">
+            <img src="Get-A-DOCTOR/QR-Wechat.png" alt="WeChat" />
+            <span class="qr-label">WeChat</span>
+          </div>
+          <div class="qr-card">
+            <img src="Get-A-DOCTOR/QR-whatsapp.png" alt="WhatsApp" />
+            <span class="qr-label">WhatsApp</span>
+          </div>
         </div>
-        <div class="qr-card">
-          <img src="Get-A-DOCTOR/QR-whatsapp.png" alt="WhatsApp" />
-          <span class="qr-label">WhatsApp</span>
-        </div>
-      </div>
-
-      <a href="tel:+66856630663" class="tel-btn">
-        <img src="Get-A-DOCTOR/Tel-Getadoctor.png" alt="ติดต่อเรา" />
-      </a>
-      <div
-        class="thai-text"
-        data-th="ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก"
-        data-en="Contact us easily through your preferred channel."
-      >
-        ติดต่อเราได้ง่าย ๆ ผ่านช่องทางที่คุณสะดวก
+        <a href="tel:+66856630663" class="tel-btn">
+          <img src="Get-A-DOCTOR/Tel-Getadoctor.png" alt="ติดต่อเรา" />
+        </a>
       </div>
       <div class="header">
         <div class="logo">
